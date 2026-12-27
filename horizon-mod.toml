@@ -1,0 +1,8 @@
+id = "doble_salto"
+name = "Doble Salto"
+version = "0.1.0"
+description = "Pulsa saltar otra vez en el aire para dar un segundo salto. No quita el daño de caída."
+authors = []
+api = "0.2"
+side = "client"
+capabilities = []
