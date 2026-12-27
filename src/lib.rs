@@ -36,10 +36,10 @@ impl Hooks for Mod {
             || host.local_is_flying()
             || host.local_is_fall_flying()
             || host.local_is_swimming()
-            || host.entity_is_in_water(cuerpo) == Some(true)
-            || host.entity_is_in_lava(cuerpo) == Some(true)
-            || host.entity_is_passenger(cuerpo) == Some(true)
-            || host.living_is_climbing(event.player.living()) == Some(true);
+            || cuerpo.is_in_water(host) == Some(true)
+            || cuerpo.is_in_lava(host) == Some(true)
+            || cuerpo.is_passenger(host) == Some(true)
+            || host.living(cuerpo).and_then(|v| v.is_climbing(host)) == Some(true);
         if apoyado {
             e.ticks_en_aire = 0;
             e.usado = false;
@@ -57,7 +57,7 @@ impl Hooks for Mod {
         {
             return;
         }
-        if let Some([x, _, z]) = host.entity_velocity(cuerpo) {
+        if let Some([x, _, z]) = cuerpo.velocity(host) {
             host.set_local_player_velocity([x, IMPULSO, z]);
             e.usado = true;
         }
