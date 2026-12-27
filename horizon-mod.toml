@@ -5,4 +5,4 @@ description = "Pulsa saltar otra vez en el aire para dar un segundo salto. No qu
 authors = []
 api = "0.2"
 side = "client"
-capabilities = []
+capabilities = ["registries"]

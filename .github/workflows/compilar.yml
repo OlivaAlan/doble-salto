@@ -16,8 +16,19 @@ jobs:
           persist-credentials: false
       - name: Instalar Rust
         run: rustup toolchain install 1.99.1 --profile minimal --component rust-src --target wasm32-unknown-unknown
+      - id: herramienta
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cargo-horizon-mod
+          key: herramienta-${{ runner.os }}-${{ env.HORIZON }}
       - name: Instalar la herramienta de mods
+        if: steps.herramienta.outputs.cache-hit != 'true'
         run: cargo +1.99.1 install --locked --git https://github.com/horizon-rust/horizon --rev "$HORIZON" cargo-horizon-mod
+      - if: steps.herramienta.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cargo-horizon-mod
+          key: herramienta-${{ runner.os }}-${{ env.HORIZON }}
       - name: Compilar el mod
         run: cargo horizon-mod build --wasm
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
