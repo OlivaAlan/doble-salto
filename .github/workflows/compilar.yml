@@ -36,3 +36,19 @@ jobs:
           name: doble_salto
           path: target/horizon-mod/*.hmod
           if-no-files-found: error
+  publicar:
+    needs: compilar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publicar el mod
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name doble_salto --dir mod
+          sha256sum mod/*.hmod
+          gh release create "compilacion-$GITHUB_RUN_NUMBER" mod/*.hmod --target "$GITHUB_SHA" --title "Doble Salto (compilación $GITHUB_RUN_NUMBER)" --notes "Para Horizon Nightly 0342a42 (Minecraft 26.4.1). Sin probar todavía."
